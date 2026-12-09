@@ -499,14 +499,15 @@ int main() {
         self.assertNotIn("ffpkg", workflow.lower())
         self.assertIn("run: make app", workflow)
         self.assertIn('sha256sum "$TITLE_ID.zip" > SHA256SUMS', workflow)
-        self.assertIn('assets=("release/$TITLE_ID.zip" "release/SHA256SUMS")', workflow)
+        self.assertIn('assets=("release/$TITLE_ID.zip")', workflow)
+        self.assertIn('assets+=("release/SHA256SUMS")', workflow)
         # The ZIP is attested (signed provenance) once final, before the upload.
         attest = (
             "uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6"
             " # v4.2.2"
         )
-        self.assertEqual(workflow.count(attest), 1)
-        checked = workflow.index("(cd dist-app && sha256sum")
+        self.assertEqual(workflow.count(attest), 2)  # the ZIP, and the PKG when one is built
+        checked = workflow.index("- name: Write the release checksums")
         upload = workflow.index("- name: Upload the app\n")
         self.assertLess(checked, workflow.index(attest))
         self.assertLess(workflow.index(attest), upload)
