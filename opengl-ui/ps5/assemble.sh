@@ -48,6 +48,9 @@ cp "$proto/tools/setup-native-text.sh" "$out/tools/"
 # The two programs the app sends to the payload loader: upstream Lapy's
 # helper (fetched and built at its pinned commit) and the self-update helper.
 cp "$proto"/tools/{build-lapy-helper.py,validate-loader-elf.py,package-extras.sh} "$out/tools/"
+# The ps5-opengl SDK this app is built against is pinned here, not by the kit's commit: the
+# app's own fetch script replaces the one copied from the kit above.
+cp "$proto/tools/fetch-opengl-sdk.sh" "$out/tools/fetch-opengl-sdk.sh"
 cp -a "$proto/ps5/update_helper" "$out/update_helper"
 cp -a "$proto/ps5/third_party" "$out/third_party"
 
