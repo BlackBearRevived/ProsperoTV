@@ -21,7 +21,7 @@ if [[ -n ${KIT:-} ]]; then
     printf '%s\n' "$kit"
     exit 0
 fi
-pin=bb2e0f78b68a2a0b875d98c3bb7c46652aedad0e
+pin=f599199ef4f3f23f17497c398085380b586637f1
 kit="$root/.deps/ps5-homebrew-ui"
 if [[ $(git -C "$kit" rev-parse HEAD 2>/dev/null || true) != "$pin" ]]; then
     rm -rf -- "$kit"
