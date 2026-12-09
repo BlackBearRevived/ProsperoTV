@@ -18,13 +18,14 @@ FFMPEG := .deps/ffmpeg-audio/root
 EXPAT := .deps/expat/ps5
 TEXT := .deps/text-native
 
-APP_DEFINITIONS := GL_GLEXT_PROTOTYPES=1 IPTV_AUTOTEST_ENABLED=$(IPTV_AUTOTEST) IPTV_PROBE=0
+APP_DEFINITIONS := IPTV_AUTOTEST_ENABLED=$(IPTV_AUTOTEST) IPTV_PROBE=0
 APP_DEFINITIONS += IPTV_REMOTE_CAPTURE=$(IPTV_REMOTE_CAPTURE)
-APP_INCLUDE_PATHS := src src/kit include vendor/qrcodegen $(OPENGL_SDK)/include $(FFMPEG)/include $(EXPAT)/include $(TEXT)/include/harfbuzz
-# The OpenGL link group brings the C++ runtime (libc++, libc++abi, libunwind).
+APP_INCLUDE_PATHS := src src/kit include vendor/qrcodegen $(FFMPEG)/include $(EXPAT)/include $(TEXT)/include/harfbuzz
+# The kit's build.sh adds the OpenGL SDK itself: its includes, GL_GLEXT_PROTOTYPES, the link group
+# (which brings the C++ runtime: libc++, libc++abi, libunwind) and the Agc import stubs.
 APP_STATIC_ARCHIVES := $(TEXT)/lib/libharfbuzz.a $(EXPAT)/lib/libexpat.a $(FFMPEG)/lib/libavfilter.a $(FFMPEG)/lib/libavformat.a $(FFMPEG)/lib/libavcodec.a $(FFMPEG)/lib/libswresample.a \
-	$(FFMPEG)/lib/libavutil.a .deps/ps5-opengl/libps5opengl-group.a
-APP_IMPORT_STUBS := $(OPENGL_SDK)/lib/libSceAgc.so $(OPENGL_SDK)/lib/libSceAgcDriver.so
+	$(FFMPEG)/lib/libavutil.a
+APP_IMPORT_STUBS :=
 APP_RUNTIME_MODULES ?=
 # libcurl with OpenSSL: every request the app makes, and the update kit.
 PACBREW_PACKAGES ?= libcurl libpng libjpeg

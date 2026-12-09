@@ -350,8 +350,8 @@ http_file.write_text(http_text, encoding="utf-8", newline="\n")
 # ---- build.sh: the audio decoders, and the system modules the public SDK
 #      has no import library for ----
 swap("tools/build.sh",
-     'bash "$root/tools/setup-native-dependencies.sh" >/dev/null\n\nparam=',
-     'bash "$root/tools/setup-native-dependencies.sh" >/dev/null\n'
+     'bash "$root/tools/prepare-opengl.sh"\n\nparam=',
+     'bash "$root/tools/prepare-opengl.sh"\n'
      'bash "$root/tools/setup-audio-dependencies.sh"\n\nparam=')
 swap("tools/build.sh",
      '# The OpenGL runtime needs the process-lifetime heap in src/runtime/app_heap.c.\n',
