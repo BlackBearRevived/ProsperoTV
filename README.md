@@ -1,3 +1,6 @@
+> [!IMPORTANT]
+> ProsperoTV has a new owner and maintainer: [@ThatGuyKalvin](https://github.com/ThatGuyKalvin). This repository is archived; development continues at **[ThatGuyKalvin/ProsperoTV](https://github.com/ThatGuyKalvin/ProsperoTV)**.
+
 <p align="center">
   <img src="sce_sys/icon0.png" width="128" alt="ProsperoTV icon">
 </p>
